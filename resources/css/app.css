@@ -1,0 +1,354 @@
+@import 'tailwindcss';
+
+@theme {
+    --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Fraunces', ui-serif, Georgia, serif;
+}
+
+:root {
+    --bg: #10161c;
+    --bg-raise: #182129;
+    --bg-soft: #21303a;
+    --line: rgba(243, 239, 230, 0.1);
+    --ink: #f3efe6;
+    --muted: #9aa8b3;
+    --amber: #e8a54b;
+    --amber-soft: rgba(232, 165, 75, 0.16);
+    --good: #7dcea0;
+    --warn: #e8a54b;
+    --bad: #e07a6a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at top left, rgba(232, 165, 75, 0.16), transparent 28%),
+        radial-gradient(circle at 80% 0%, rgba(88, 140, 168, 0.18), transparent 32%),
+        var(--bg);
+    font-family: var(--font-sans);
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+.desk {
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 28px 0 48px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-end;
+    margin-bottom: 24px;
+}
+
+.brand-kicker {
+    color: var(--amber);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: 12px;
+    margin: 0 0 6px;
+}
+
+.brand h1 {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 0.95;
+    margin: 0;
+}
+
+.brand p {
+    margin: 8px 0 0;
+    color: var(--muted);
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 20px;
+}
+
+.panel,
+.hero,
+.day-card,
+.search-box,
+.history-chip,
+.compare-card {
+    background: color-mix(in srgb, var(--bg-raise) 88%, black);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+}
+
+.panel {
+    padding: 18px;
+}
+
+.panel h2,
+.section-title {
+    margin: 0 0 12px;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.search-box {
+    padding: 10px 12px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.search-box input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--ink);
+}
+
+.results,
+.stack {
+    display: grid;
+    gap: 8px;
+}
+
+.result-btn,
+.ghost-btn,
+.primary-btn,
+.icon-btn {
+    border: 0;
+    cursor: pointer;
+}
+
+.result-btn,
+.favorite-item,
+.history-chip {
+    width: 100%;
+    text-align: left;
+    background: var(--bg-soft);
+    color: var(--ink);
+    border-radius: 14px;
+    padding: 10px 12px;
+}
+
+.result-btn:hover,
+.favorite-item:hover,
+.history-chip:hover,
+.day-card:hover {
+    outline: 1px solid rgba(232, 165, 75, 0.4);
+}
+
+.favorite-item {
+    display: grid;
+    gap: 8px;
+}
+
+.favorite-head,
+.hero-top,
+.metric-row,
+.toolbar,
+.compare-head,
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.hero {
+    padding: 24px;
+    margin-bottom: 16px;
+}
+
+.hero-city {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 0;
+}
+
+.hero-temp {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 8vw, 84px);
+    line-height: 0.9;
+    margin: 12px 0 0;
+}
+
+.hero-summary {
+    max-width: 46ch;
+    color: var(--muted);
+}
+
+.badge,
+.risk {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 6px 10px;
+    background: var(--amber-soft);
+    color: var(--amber);
+    font-size: 13px;
+}
+
+.risk.low { color: var(--good); background: rgba(125, 206, 160, 0.12); }
+.risk.medium { color: var(--warn); background: rgba(232, 165, 75, 0.14); }
+.risk.high { color: var(--bad); background: rgba(224, 122, 106, 0.14); }
+
+.metrics,
+.days,
+.compare-grid,
+.packing {
+    display: grid;
+    gap: 12px;
+}
+
+.metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 20px;
+}
+
+.metric,
+.day-card,
+.compare-card {
+    padding: 14px;
+    background: var(--bg-soft);
+    border-radius: 16px;
+}
+
+.metric strong,
+.day-card strong {
+    display: block;
+    font-size: 20px;
+    margin-top: 4px;
+}
+
+.days {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.packing {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    margin: 16px 0;
+}
+
+.packing span {
+    background: var(--amber-soft);
+    color: var(--ink);
+    border-radius: 14px;
+    padding: 12px;
+}
+
+.toolbar {
+    margin-bottom: 16px;
+}
+
+.primary-btn,
+.ghost-btn {
+    border-radius: 999px;
+    padding: 10px 14px;
+}
+
+.primary-btn {
+    background: var(--amber);
+    color: #1a140c;
+    font-weight: 600;
+}
+
+.ghost-btn {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+}
+
+.icon-btn {
+    background: transparent;
+    color: var(--muted);
+}
+
+.note-box {
+    width: 100%;
+    min-height: 64px;
+    resize: vertical;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--ink);
+    padding: 8px 10px;
+}
+
+.compare-grid {
+    grid-template-columns: 1fr 1fr;
+}
+
+.error,
+.empty {
+    padding: 16px;
+    border-radius: 16px;
+    background: rgba(224, 122, 106, 0.12);
+    color: #f0c2ba;
+}
+
+.empty {
+    background: var(--bg-soft);
+    color: var(--muted);
+}
+
+.history-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.history-chip {
+    width: auto;
+}
+
+.score-ring {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle at center, var(--bg-raise) 58%, transparent 59%),
+        conic-gradient(var(--amber) calc(var(--score) * 1%), rgba(255,255,255,0.08) 0);
+    font-weight: 600;
+}
+
+@media (max-width: 960px) {
+    .layout,
+    .metrics,
+    .days,
+    .compare-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar,
+    .hero-top,
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
